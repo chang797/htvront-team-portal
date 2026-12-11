@@ -20,13 +20,13 @@
     <noscript>请启用 JavaScript 后重新打开团队分享链接。</noscript>
   </main>
   <script>
-    const key = new URLSearchParams(location.hash.slice(1)).get('key');
+    const key = new URLSearchParams(location.hash.slice(1)).get('key') ?? new URLSearchParams(location.search).get('invite');
+    const portal = new URL('https://dgsvzekt6q.feishuapp.com/app/app_17ksg03yj3h/');
     if (key && /^[A-Za-z0-9_-]{40,80}$/.test(key)) {
-      const portal = new URL('https://dgsvzekt6q.feishuapp.com/app/app_17ksg03yj3h/');
       portal.hash = new URLSearchParams({key}).toString();
-      document.querySelector('#status').textContent = '正在打开团队工作台…';
-      location.replace(portal.href);
     }
+    document.querySelector('#status').textContent = '正在打开团队工作台…';
+    location.replace(portal.href);
   </script>
 </body>
 </html>
