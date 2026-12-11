@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>HTVRONT CRM</title>
+  <style>
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #f5f5f7; color: #1d1d1f; font: 16px/1.6 system-ui, sans-serif; }
+    main { width: min(28rem, calc(100% - 4rem)); }
+    h1 { margin: 0; font-size: 2rem; }
+    p { color: #515154; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>HTVRONT CRM</h1>
+    <p id="status" role="status">请使用团队完整分享链接打开 CRM。</p>
+    <noscript>请启用 JavaScript 后重新打开团队分享链接。</noscript>
+  </main>
+  <script>
+    const key = new URLSearchParams(location.hash.slice(1)).get('key');
+    if (key && /^[A-Za-z0-9_-]{40,80}$/.test(key)) {
+      const portal = new URL('https://dgsvzekt6q.feishuapp.com/app/app_17ksg03yj3h/');
+      portal.hash = new URLSearchParams({key}).toString();
+      document.querySelector('#status').textContent = '正在打开团队工作台…';
+      location.replace(portal.href);
+    }
+  </script>
+</body>
+</html>
